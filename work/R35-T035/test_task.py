@@ -27,6 +27,9 @@ class JsonToCsvRepeatabilityTests(unittest.TestCase):
         path.write_text(json.dumps(value), encoding="utf-8")
 
     def test_smallest_valid_input(self):
+        # Preconditions & dependencies:
+        # - JSON to CSV 2/main.py:5-23 reads json_path and writes csv_path (no hidden global/network/clock state)
+        # - JSON to CSV 2/main.py:19-23 writes row 0 keys as header, then each row's values
         expected = "name\r\nA\r\n"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -37,7 +40,8 @@ class JsonToCsvRepeatabilityTests(unittest.TestCase):
             actual = output.read_bytes().decode("utf-8")
         EVIDENCE.append({
             "case": "smallest_valid_input",
-            "source_anchor": "JSON to CSV 2/main.py:6-30",
+            "source_anchor": "JSON to CSV 2/main.py:5-23",
+            "observable_dependencies": ["local file read (json_path)", "local file write (csv_path)"],
             "input": [{"name": "A"}],
             "expected": expected,
             "actual": actual,
@@ -45,6 +49,7 @@ class JsonToCsvRepeatabilityTests(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_ordinary_rows_keep_header_and_value_order(self):
+        # Precondition: JSON to CSV 2/main.py:18-23 preserves first row key order and value order
         expected = "id,label\r\n1,first\r\n2,second\r\n"
         rows = [{"id": 1, "label": "first"}, {"id": 2, "label": "second"}]
         with tempfile.TemporaryDirectory() as tmp:
@@ -56,7 +61,8 @@ class JsonToCsvRepeatabilityTests(unittest.TestCase):
             actual = output.read_bytes().decode("utf-8")
         EVIDENCE.append({
             "case": "ordinary_rows",
-            "source_anchor": "JSON to CSV 2/main.py:6-30",
+            "source_anchor": "JSON to CSV 2/main.py:5-23",
+            "observable_dependencies": ["local file read (json_path)", "local file write (csv_path)"],
             "input": rows,
             "expected": expected,
             "actual": actual,
@@ -64,6 +70,7 @@ class JsonToCsvRepeatabilityTests(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_repeated_calls_and_changed_input_are_isolated(self):
+        # Precondition: JSON to CSV 2/main.py:12-23 re-opens json_path and csv_path on every call with no module-level state
         same_expected = "value\r\n1\r\n"
         changed_expected = "value\r\n2\r\n"
         with tempfile.TemporaryDirectory() as tmp:
@@ -95,7 +102,8 @@ class JsonToCsvRepeatabilityTests(unittest.TestCase):
         }
         EVIDENCE.append({
             "case": "repeatability_and_input_isolation",
-            "source_anchor": "JSON to CSV 2/main.py:6-30",
+            "source_anchor": "JSON to CSV 2/main.py:5-23",
+            "observable_dependencies": ["local file read (json_path)", "local file write (csv_path)"],
             "input_sequence": [[{"value": 1}], [{"value": 1}], [{"value": 2}]],
             "expected": expected,
             "actual": actual,

@@ -20,7 +20,7 @@ evidence = {
         "test_framework": "unittest (standard library; no root test config for these scripts)",
     },
     "test_count": result.testsRun,
-    "nonzero_test_count": len(result.failures) + len(result.errors),
+    "failure_count": len(result.failures) + len(result.errors),
     "cases": tests.EVIDENCE,
 }
 (TASK_DIR / "evidence.json").write_text(json.dumps(evidence, indent=2) + "\n")
