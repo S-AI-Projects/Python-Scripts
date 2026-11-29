@@ -26,6 +26,7 @@ class PngToJpgBoundaryTests(unittest.TestCase):
         cls.module = load_module()
 
     def test_zero_matching_files(self):
+        # Precondition: PNG To JPG/main.py:21,24 prints and iterates glob("*.png").
         output = io.StringIO()
         with patch.object(self.module, "glob", return_value=[]), contextlib.redirect_stdout(output):
             self.module.main()
@@ -33,6 +34,7 @@ class PngToJpgBoundaryTests(unittest.TestCase):
         expected = {"stdout": "[]\n", "converted": []}
         EVIDENCE.append({
             "case": "zero_matching_files",
+            "source_anchor": "PNG To JPG/main.py:21,24",
             "input": {"glob_matches": []},
             "expected": expected,
             "actual": actual,
@@ -40,6 +42,7 @@ class PngToJpgBoundaryTests(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_smallest_supported_one_by_one_png(self):
+        # Precondition: PNG To JPG/main.py:12-16 opens a PNG, converts to RGB, replaces "png"->"jpg", saves quality=95.
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "small.png"
             Image = self.module.Image
@@ -55,6 +58,7 @@ class PngToJpgBoundaryTests(unittest.TestCase):
         expected = {"output_name": "small.jpg", "format": "JPEG", "mode": "RGB", "size": (1, 1)}
         EVIDENCE.append({
             "case": "smallest_supported_one_by_one_png",
+            "source_anchor": "PNG To JPG/main.py:12-16",
             "input": {"name": "small.png", "mode": "RGB", "size": (1, 1), "pixel": (20, 40, 60)},
             "expected": expected,
             "actual": actual,
@@ -62,6 +66,7 @@ class PngToJpgBoundaryTests(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_ordinary_rgba_input_becomes_rgb_jpeg(self):
+        # Precondition: PNG To JPG/main.py:12-16 converts RGBA input to RGB before saving JPEG.
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "ordinary.png"
             Image = self.module.Image
@@ -79,6 +84,7 @@ class PngToJpgBoundaryTests(unittest.TestCase):
         expected = {"output_name": "ordinary.jpg", "format": "JPEG", "mode": "RGB", "size": (2, 1)}
         EVIDENCE.append({
             "case": "ordinary_rgba_input",
+            "source_anchor": "PNG To JPG/main.py:12-16",
             "input": {"name": "ordinary.png", "mode": "RGBA", "size": (2, 1)},
             "expected": expected,
             "actual": actual,

@@ -1,3 +1,4 @@
+import importlib.metadata
 import importlib.util
 import json
 import platform
@@ -18,9 +19,10 @@ evidence = {
     "tool_versions": {
         "python": platform.python_version(),
         "test_framework": "unittest (standard library)",
+        "Pillow": importlib.metadata.version("Pillow"),
     },
     "test_count": result.testsRun,
-    "nonzero_test_count": len(result.failures) + len(result.errors),
+    "failure_count": len(result.failures) + len(result.errors),
     "cases": tests.EVIDENCE,
 }
 (TASK_DIR / "evidence.json").write_text(json.dumps(evidence, indent=2) + "\n")
