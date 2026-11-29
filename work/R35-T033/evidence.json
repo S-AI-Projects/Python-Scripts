@@ -1,0 +1,597 @@
+{
+  "task": "R35-T033",
+  "command": "python3 work/R35-T033/check.py",
+  "tool_versions": {
+    "python": "3.14.7",
+    "test_framework": "unittest (standard library)"
+  },
+  "test_count": 4,
+  "failure_count": 0,
+  "cases": [
+    {
+      "case": "computer_specs_fixed_sample",
+      "source_anchor": "Hardware Detector/hardware_detector.py:12-13,45-55",
+      "input": {
+        "initial_profile": {
+          "keep": "existing"
+        },
+        "ram_total_bytes": 8589934592,
+        "ram_used_bytes": 3221225472,
+        "disk_free_bytes": 2684354560,
+        "cpu_cores": 4,
+        "cpu_usage_percent": 12.5
+      },
+      "expected": {
+        "returned": null,
+        "same_dict_identity": true,
+        "profile": {
+          "keep": "existing",
+          "ram_total_gb": 8.0,
+          "ram_used_gb": 3.0,
+          "available_diskspace_gb": 2.5,
+          "cpu_cores": 4,
+          "cpu_usage_percent": 12.5
+        }
+      },
+      "actual": {
+        "returned": null,
+        "same_dict_identity": true,
+        "profile": {
+          "keep": "existing",
+          "ram_total_gb": 8.0,
+          "ram_used_gb": 3.0,
+          "available_diskspace_gb": 2.5,
+          "cpu_cores": 4,
+          "cpu_usage_percent": 12.5
+        }
+      }
+    },
+    {
+      "case": "gpu_specs_twenty_reference_samples",
+      "source_anchor": "Hardware Detector/hardware_detector.py:12-13,20-35",
+      "sample_count": 20,
+      "samples": [
+        {
+          "index": 0,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-00",
+            "total_bytes": 1073741824,
+            "used_bytes": 0
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-00",
+              "gpu_total_memory_gb": 1.0,
+              "gpu_used_memory_gb": 0.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-00",
+              "gpu_total_memory_gb": 1.0,
+              "gpu_used_memory_gb": 0.0
+            }
+          }
+        },
+        {
+          "index": 1,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-01",
+            "total_bytes": 2147483648,
+            "used_bytes": 536870912
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-01",
+              "gpu_total_memory_gb": 2.0,
+              "gpu_used_memory_gb": 0.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-01",
+              "gpu_total_memory_gb": 2.0,
+              "gpu_used_memory_gb": 0.5
+            }
+          }
+        },
+        {
+          "index": 2,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-02",
+            "total_bytes": 3221225472,
+            "used_bytes": 1073741824
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-02",
+              "gpu_total_memory_gb": 3.0,
+              "gpu_used_memory_gb": 1.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-02",
+              "gpu_total_memory_gb": 3.0,
+              "gpu_used_memory_gb": 1.0
+            }
+          }
+        },
+        {
+          "index": 3,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-03",
+            "total_bytes": 4294967296,
+            "used_bytes": 1610612736
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-03",
+              "gpu_total_memory_gb": 4.0,
+              "gpu_used_memory_gb": 1.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-03",
+              "gpu_total_memory_gb": 4.0,
+              "gpu_used_memory_gb": 1.5
+            }
+          }
+        },
+        {
+          "index": 4,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-04",
+            "total_bytes": 5368709120,
+            "used_bytes": 2147483648
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-04",
+              "gpu_total_memory_gb": 5.0,
+              "gpu_used_memory_gb": 2.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-04",
+              "gpu_total_memory_gb": 5.0,
+              "gpu_used_memory_gb": 2.0
+            }
+          }
+        },
+        {
+          "index": 5,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-05",
+            "total_bytes": 6442450944,
+            "used_bytes": 2684354560
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-05",
+              "gpu_total_memory_gb": 6.0,
+              "gpu_used_memory_gb": 2.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-05",
+              "gpu_total_memory_gb": 6.0,
+              "gpu_used_memory_gb": 2.5
+            }
+          }
+        },
+        {
+          "index": 6,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-06",
+            "total_bytes": 7516192768,
+            "used_bytes": 3221225472
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-06",
+              "gpu_total_memory_gb": 7.0,
+              "gpu_used_memory_gb": 3.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-06",
+              "gpu_total_memory_gb": 7.0,
+              "gpu_used_memory_gb": 3.0
+            }
+          }
+        },
+        {
+          "index": 7,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-07",
+            "total_bytes": 8589934592,
+            "used_bytes": 3758096384
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-07",
+              "gpu_total_memory_gb": 8.0,
+              "gpu_used_memory_gb": 3.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-07",
+              "gpu_total_memory_gb": 8.0,
+              "gpu_used_memory_gb": 3.5
+            }
+          }
+        },
+        {
+          "index": 8,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-08",
+            "total_bytes": 9663676416,
+            "used_bytes": 4294967296
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-08",
+              "gpu_total_memory_gb": 9.0,
+              "gpu_used_memory_gb": 4.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-08",
+              "gpu_total_memory_gb": 9.0,
+              "gpu_used_memory_gb": 4.0
+            }
+          }
+        },
+        {
+          "index": 9,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-09",
+            "total_bytes": 10737418240,
+            "used_bytes": 4831838208
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-09",
+              "gpu_total_memory_gb": 10.0,
+              "gpu_used_memory_gb": 4.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-09",
+              "gpu_total_memory_gb": 10.0,
+              "gpu_used_memory_gb": 4.5
+            }
+          }
+        },
+        {
+          "index": 10,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-10",
+            "total_bytes": 11811160064,
+            "used_bytes": 5368709120
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-10",
+              "gpu_total_memory_gb": 11.0,
+              "gpu_used_memory_gb": 5.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-10",
+              "gpu_total_memory_gb": 11.0,
+              "gpu_used_memory_gb": 5.0
+            }
+          }
+        },
+        {
+          "index": 11,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-11",
+            "total_bytes": 12884901888,
+            "used_bytes": 5905580032
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-11",
+              "gpu_total_memory_gb": 12.0,
+              "gpu_used_memory_gb": 5.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-11",
+              "gpu_total_memory_gb": 12.0,
+              "gpu_used_memory_gb": 5.5
+            }
+          }
+        },
+        {
+          "index": 12,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-12",
+            "total_bytes": 13958643712,
+            "used_bytes": 6442450944
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-12",
+              "gpu_total_memory_gb": 13.0,
+              "gpu_used_memory_gb": 6.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-12",
+              "gpu_total_memory_gb": 13.0,
+              "gpu_used_memory_gb": 6.0
+            }
+          }
+        },
+        {
+          "index": 13,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-13",
+            "total_bytes": 15032385536,
+            "used_bytes": 6979321856
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-13",
+              "gpu_total_memory_gb": 14.0,
+              "gpu_used_memory_gb": 6.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-13",
+              "gpu_total_memory_gb": 14.0,
+              "gpu_used_memory_gb": 6.5
+            }
+          }
+        },
+        {
+          "index": 14,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-14",
+            "total_bytes": 16106127360,
+            "used_bytes": 7516192768
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-14",
+              "gpu_total_memory_gb": 15.0,
+              "gpu_used_memory_gb": 7.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-14",
+              "gpu_total_memory_gb": 15.0,
+              "gpu_used_memory_gb": 7.0
+            }
+          }
+        },
+        {
+          "index": 15,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-15",
+            "total_bytes": 17179869184,
+            "used_bytes": 8053063680
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-15",
+              "gpu_total_memory_gb": 16.0,
+              "gpu_used_memory_gb": 7.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-15",
+              "gpu_total_memory_gb": 16.0,
+              "gpu_used_memory_gb": 7.5
+            }
+          }
+        },
+        {
+          "index": 16,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-16",
+            "total_bytes": 18253611008,
+            "used_bytes": 8589934592
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-16",
+              "gpu_total_memory_gb": 17.0,
+              "gpu_used_memory_gb": 8.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-16",
+              "gpu_total_memory_gb": 17.0,
+              "gpu_used_memory_gb": 8.0
+            }
+          }
+        },
+        {
+          "index": 17,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-17",
+            "total_bytes": 19327352832,
+            "used_bytes": 9126805504
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-17",
+              "gpu_total_memory_gb": 18.0,
+              "gpu_used_memory_gb": 8.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-17",
+              "gpu_total_memory_gb": 18.0,
+              "gpu_used_memory_gb": 8.5
+            }
+          }
+        },
+        {
+          "index": 18,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-18",
+            "total_bytes": 20401094656,
+            "used_bytes": 9663676416
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-18",
+              "gpu_total_memory_gb": 19.0,
+              "gpu_used_memory_gb": 9.0
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-18",
+              "gpu_total_memory_gb": 19.0,
+              "gpu_used_memory_gb": 9.0
+            }
+          }
+        },
+        {
+          "index": 19,
+          "input": {
+            "device_count": 1,
+            "gpu_name": "GPU-19",
+            "total_bytes": 21474836480,
+            "used_bytes": 10200547328
+          },
+          "expected": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-19",
+              "gpu_total_memory_gb": 20.0,
+              "gpu_used_memory_gb": 9.5
+            }
+          },
+          "actual": {
+            "returned": null,
+            "profile": {
+              "gpu_name": "GPU-19",
+              "gpu_total_memory_gb": 20.0,
+              "gpu_used_memory_gb": 9.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "import_does_not_start_monitor",
+      "source_anchor": "Hardware Detector/hardware_detector.py:77-79",
+      "input": {
+        "import_name": "hardware_detector_under_test"
+      },
+      "expected": {
+        "virtual_memory_calls": 0,
+        "nvml_init_calls": 0,
+        "nvml_count_calls": 0
+      },
+      "actual": {
+        "virtual_memory_calls": 0,
+        "nvml_init_calls": 0,
+        "nvml_count_calls": 0
+      }
+    },
+    {
+      "case": "no_gpu_reported_with_zero_memory",
+      "source_anchor": "Hardware Detector/hardware_detector.py:12-13,22-26",
+      "input": {
+        "device_count": 0
+      },
+      "expected": {
+        "returned": null,
+        "profile": {
+          "gpu_name": "None available",
+          "gpu_total_memory_gb": 0,
+          "gpu_used_memory_gb": 0
+        }
+      },
+      "actual": {
+        "returned": null,
+        "profile": {
+          "gpu_name": "None available",
+          "gpu_total_memory_gb": 0,
+          "gpu_used_memory_gb": 0
+        }
+      }
+    }
+  ]
+}
