@@ -6,7 +6,6 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-
 GIB = 1024 ** 3
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "Hardware Detector" / "hardware_detector.py"
@@ -89,7 +88,7 @@ class HardwareDetectorContractTests(unittest.TestCase):
         pynvml = types.ModuleType("pynvml")
         pynvml.nvmlInit = Mock()
         pynvml.nvmlDeviceGetCount = Mock(return_value=0)
-        pynvml.nvmlShutdown = Mock()
+        pynvml.nvmlDeviceGetHandleByIndex = Mock()
         module = load_module(pynvml_module=pynvml)
         detector = module.HardwareDetector()
 
@@ -100,7 +99,6 @@ class HardwareDetectorContractTests(unittest.TestCase):
             "gpu_total_memory_gb": 0,
             "gpu_used_memory_gb": 0,
         })
-        pynvml.nvmlDeviceGetHandleByIndex = Mock()
         pynvml.nvmlDeviceGetHandleByIndex.assert_not_called()
 
     def test_import_does_not_start_monitor(self):
