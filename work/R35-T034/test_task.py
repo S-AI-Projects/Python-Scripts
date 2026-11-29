@@ -51,7 +51,7 @@ class AddMarginInvariantTests(unittest.TestCase):
         actual = {"mode": result.mode, "size": result.size, "pixel": result.getpixel((0, 0))}
         EVIDENCE.append({
             "case": "smallest_input_zero_margins",
-            "source_anchor": "Wallpaper Changer/wallpaperchanger.py:add_margin",
+            "source_anchor": "Wallpaper Changer/wallpaperchanger.py:4,11-16",
             "input": {"mode": "RGB", "size": (1, 1), "pixel": (10, 20, 30), "margins": [0, 0, 0, 0]},
             "expected": expected,
             "actual": actual,
@@ -77,7 +77,7 @@ class AddMarginInvariantTests(unittest.TestCase):
         }
         EVIDENCE.append({
             "case": "ordinary_input_and_margin_placement",
-            "source_anchor": "Wallpaper Changer/wallpaperchanger.py:add_margin",
+            "source_anchor": "Wallpaper Changer/wallpaperchanger.py:4,11-16",
             "input": {"mode": "RGB", "size": (2, 3), "margins": [1, 2, 3, 4], "color": color},
             "expected": expected,
             "actual": actual,
@@ -130,7 +130,7 @@ class AddMarginInvariantTests(unittest.TestCase):
             })
         EVIDENCE.append({
             "case": "seeded_property_cases",
-            "source_anchor": "Wallpaper Changer/wallpaperchanger.py:add_margin",
+            "source_anchor": "Wallpaper Changer/wallpaperchanger.py:4,11-16",
             "seed": 20261129,
             "sample_count": len(samples),
             "samples": samples,
@@ -147,7 +147,7 @@ class AddMarginInvariantTests(unittest.TestCase):
             assert_margin_contract(broken_add_margin, image, 1, 1, 1, 1, (0, 0, 0))
         EVIDENCE.append({
             "case": "deliberate_mutation_probe",
-            "source_anchor": "Wallpaper Changer/wallpaperchanger.py:add_margin",
+            "source_anchor": "Wallpaper Changer/wallpaperchanger.py:4,11-16",
             "input": {"size": (1, 1), "margins": [1, 1, 1, 1]},
             "expected": "invariant check raises AssertionError for a cropped result",
             "actual": "AssertionError observed",

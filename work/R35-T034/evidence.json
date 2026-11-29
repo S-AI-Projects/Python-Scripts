@@ -1,0 +1,4241 @@
+{
+  "task": "R35-T034",
+  "command": "python3 work/R35-T034/check.py",
+  "tool_versions": {
+    "python": "3.14.7",
+    "test_framework": "unittest (standard library)",
+    "Pillow": "13.0.0"
+  },
+  "test_count": 4,
+  "failure_count": 0,
+  "cases": [
+    {
+      "case": "deliberate_mutation_probe",
+      "source_anchor": "Wallpaper Changer/wallpaperchanger.py:4,11-16",
+      "input": {
+        "size": [
+          1,
+          1
+        ],
+        "margins": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expected": "invariant check raises AssertionError for a cropped result",
+      "actual": "AssertionError observed"
+    },
+    {
+      "case": "ordinary_input_and_margin_placement",
+      "source_anchor": "Wallpaper Changer/wallpaperchanger.py:4,11-16",
+      "input": {
+        "mode": "RGB",
+        "size": [
+          2,
+          3
+        ],
+        "margins": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "color": [
+          240,
+          230,
+          220
+        ]
+      },
+      "expected": {
+        "mode": "RGB",
+        "size": [
+          8,
+          7
+        ],
+        "top_left": [
+          240,
+          230,
+          220
+        ],
+        "first_source_pixel": [
+          1,
+          2,
+          3
+        ]
+      },
+      "actual": {
+        "mode": "RGB",
+        "size": [
+          8,
+          7
+        ],
+        "top_left": [
+          240,
+          230,
+          220
+        ],
+        "first_source_pixel": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "case": "seeded_property_cases",
+      "source_anchor": "Wallpaper Changer/wallpaperchanger.py:4,11-16",
+      "seed": 20261129,
+      "sample_count": 100,
+      "samples": [
+        {
+          "index": 0,
+          "input": {
+            "size": [
+              1,
+              7
+            ],
+            "margins": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "color": [
+              156,
+              81,
+              99
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              5,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              5,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 1,
+          "input": {
+            "size": [
+              8,
+              5
+            ],
+            "margins": [
+              4,
+              0,
+              4,
+              1
+            ],
+            "color": [
+              21,
+              177,
+              242
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 2,
+          "input": {
+            "size": [
+              4,
+              4
+            ],
+            "margins": [
+              4,
+              0,
+              1,
+              4
+            ],
+            "color": [
+              196,
+              93,
+              235
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 3,
+          "input": {
+            "size": [
+              4,
+              1
+            ],
+            "margins": [
+              4,
+              2,
+              0,
+              0
+            ],
+            "color": [
+              179,
+              94,
+              228
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 4,
+          "input": {
+            "size": [
+              2,
+              6
+            ],
+            "margins": [
+              1,
+              2,
+              1,
+              4
+            ],
+            "color": [
+              189,
+              165,
+              149
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 5,
+          "input": {
+            "size": [
+              6,
+              3
+            ],
+            "margins": [
+              4,
+              3,
+              2,
+              4
+            ],
+            "color": [
+              15,
+              53,
+              75
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              13,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              13,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 6,
+          "input": {
+            "size": [
+              6,
+              3
+            ],
+            "margins": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "color": [
+              66,
+              254,
+              126
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              7,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              7,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 7,
+          "input": {
+            "size": [
+              4,
+              3
+            ],
+            "margins": [
+              3,
+              1,
+              4,
+              2
+            ],
+            "color": [
+              144,
+              85,
+              252
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              7,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              7,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 8,
+          "input": {
+            "size": [
+              2,
+              4
+            ],
+            "margins": [
+              4,
+              3,
+              3,
+              1
+            ],
+            "color": [
+              121,
+              243,
+              124
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 9,
+          "input": {
+            "size": [
+              5,
+              2
+            ],
+            "margins": [
+              0,
+              3,
+              3,
+              4
+            ],
+            "color": [
+              41,
+              210,
+              189
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              12,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              12,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 10,
+          "input": {
+            "size": [
+              6,
+              8
+            ],
+            "margins": [
+              3,
+              3,
+              4,
+              0
+            ],
+            "color": [
+              185,
+              137,
+              84
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              15
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              15
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 11,
+          "input": {
+            "size": [
+              1,
+              7
+            ],
+            "margins": [
+              4,
+              2,
+              0,
+              1
+            ],
+            "color": [
+              246,
+              196,
+              114
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              4,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              4,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 12,
+          "input": {
+            "size": [
+              7,
+              6
+            ],
+            "margins": [
+              1,
+              4,
+              4,
+              3
+            ],
+            "color": [
+              136,
+              61,
+              206
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              14,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              14,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 13,
+          "input": {
+            "size": [
+              7,
+              3
+            ],
+            "margins": [
+              2,
+              3,
+              1,
+              2
+            ],
+            "color": [
+              207,
+              14,
+              204
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              12,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              12,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 14,
+          "input": {
+            "size": [
+              8,
+              5
+            ],
+            "margins": [
+              4,
+              2,
+              4,
+              2
+            ],
+            "color": [
+              96,
+              41,
+              138
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              12,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              12,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 15,
+          "input": {
+            "size": [
+              5,
+              3
+            ],
+            "margins": [
+              1,
+              4,
+              3,
+              0
+            ],
+            "color": [
+              204,
+              217,
+              152
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 16,
+          "input": {
+            "size": [
+              4,
+              6
+            ],
+            "margins": [
+              0,
+              3,
+              1,
+              3
+            ],
+            "color": [
+              12,
+              51,
+              165
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 17,
+          "input": {
+            "size": [
+              2,
+              8
+            ],
+            "margins": [
+              4,
+              0,
+              4,
+              2
+            ],
+            "color": [
+              237,
+              93,
+              124
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              4,
+              16
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              4,
+              16
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 18,
+          "input": {
+            "size": [
+              7,
+              5
+            ],
+            "margins": [
+              3,
+              3,
+              2,
+              3
+            ],
+            "color": [
+              193,
+              172,
+              137
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              13,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              13,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 19,
+          "input": {
+            "size": [
+              1,
+              7
+            ],
+            "margins": [
+              1,
+              0,
+              2,
+              2
+            ],
+            "color": [
+              234,
+              225,
+              119
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              3,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              3,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 20,
+          "input": {
+            "size": [
+              8,
+              8
+            ],
+            "margins": [
+              0,
+              4,
+              3,
+              2
+            ],
+            "color": [
+              12,
+              168,
+              64
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              14,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              14,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 21,
+          "input": {
+            "size": [
+              1,
+              6
+            ],
+            "margins": [
+              0,
+              0,
+              1,
+              3
+            ],
+            "color": [
+              201,
+              186,
+              103
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              4,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              4,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 22,
+          "input": {
+            "size": [
+              2,
+              7
+            ],
+            "margins": [
+              3,
+              3,
+              0,
+              4
+            ],
+            "color": [
+              29,
+              142,
+              11
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 23,
+          "input": {
+            "size": [
+              5,
+              6
+            ],
+            "margins": [
+              1,
+              1,
+              4,
+              3
+            ],
+            "color": [
+              62,
+              194,
+              93
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 24,
+          "input": {
+            "size": [
+              8,
+              7
+            ],
+            "margins": [
+              4,
+              0,
+              4,
+              1
+            ],
+            "color": [
+              212,
+              28,
+              147
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              15
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              15
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 25,
+          "input": {
+            "size": [
+              7,
+              4
+            ],
+            "margins": [
+              2,
+              0,
+              4,
+              0
+            ],
+            "color": [
+              46,
+              138,
+              154
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              7,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              7,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 26,
+          "input": {
+            "size": [
+              4,
+              4
+            ],
+            "margins": [
+              0,
+              1,
+              2,
+              0
+            ],
+            "color": [
+              87,
+              234,
+              173
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              5,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              5,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 27,
+          "input": {
+            "size": [
+              6,
+              3
+            ],
+            "margins": [
+              0,
+              4,
+              1,
+              0
+            ],
+            "color": [
+              113,
+              22,
+              104
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              4
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              4
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 28,
+          "input": {
+            "size": [
+              5,
+              5
+            ],
+            "margins": [
+              4,
+              0,
+              0,
+              4
+            ],
+            "color": [
+              67,
+              28,
+              130
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 29,
+          "input": {
+            "size": [
+              8,
+              1
+            ],
+            "margins": [
+              2,
+              1,
+              0,
+              4
+            ],
+            "color": [
+              117,
+              161,
+              216
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              13,
+              3
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              13,
+              3
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 30,
+          "input": {
+            "size": [
+              1,
+              4
+            ],
+            "margins": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "color": [
+              40,
+              136,
+              176
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              1,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              1,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 31,
+          "input": {
+            "size": [
+              2,
+              3
+            ],
+            "margins": [
+              4,
+              0,
+              4,
+              0
+            ],
+            "color": [
+              144,
+              8,
+              54
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              2,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              2,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 32,
+          "input": {
+            "size": [
+              4,
+              5
+            ],
+            "margins": [
+              2,
+              2,
+              2,
+              0
+            ],
+            "color": [
+              254,
+              195,
+              250
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 33,
+          "input": {
+            "size": [
+              4,
+              4
+            ],
+            "margins": [
+              0,
+              0,
+              3,
+              2
+            ],
+            "color": [
+              153,
+              197,
+              157
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 34,
+          "input": {
+            "size": [
+              7,
+              3
+            ],
+            "margins": [
+              3,
+              0,
+              0,
+              1
+            ],
+            "color": [
+              75,
+              95,
+              224
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 35,
+          "input": {
+            "size": [
+              3,
+              7
+            ],
+            "margins": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "color": [
+              232,
+              73,
+              215
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              5,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              5,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 36,
+          "input": {
+            "size": [
+              4,
+              1
+            ],
+            "margins": [
+              1,
+              0,
+              3,
+              4
+            ],
+            "color": [
+              168,
+              28,
+              217
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 37,
+          "input": {
+            "size": [
+              3,
+              5
+            ],
+            "margins": [
+              0,
+              4,
+              2,
+              3
+            ],
+            "color": [
+              106,
+              197,
+              217
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 38,
+          "input": {
+            "size": [
+              4,
+              5
+            ],
+            "margins": [
+              1,
+              0,
+              0,
+              2
+            ],
+            "color": [
+              10,
+              246,
+              232
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 39,
+          "input": {
+            "size": [
+              1,
+              5
+            ],
+            "margins": [
+              3,
+              2,
+              4,
+              3
+            ],
+            "color": [
+              179,
+              231,
+              111
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 40,
+          "input": {
+            "size": [
+              6,
+              3
+            ],
+            "margins": [
+              2,
+              1,
+              1,
+              4
+            ],
+            "color": [
+              242,
+              91,
+              46
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 41,
+          "input": {
+            "size": [
+              5,
+              6
+            ],
+            "margins": [
+              2,
+              4,
+              1,
+              2
+            ],
+            "color": [
+              74,
+              79,
+              8
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 42,
+          "input": {
+            "size": [
+              8,
+              4
+            ],
+            "margins": [
+              4,
+              2,
+              2,
+              1
+            ],
+            "color": [
+              135,
+              16,
+              47
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 43,
+          "input": {
+            "size": [
+              4,
+              5
+            ],
+            "margins": [
+              1,
+              0,
+              3,
+              0
+            ],
+            "color": [
+              240,
+              64,
+              225
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              4,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              4,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 44,
+          "input": {
+            "size": [
+              3,
+              5
+            ],
+            "margins": [
+              4,
+              3,
+              3,
+              0
+            ],
+            "color": [
+              22,
+              88,
+              221
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 45,
+          "input": {
+            "size": [
+              6,
+              6
+            ],
+            "margins": [
+              1,
+              4,
+              1,
+              0
+            ],
+            "color": [
+              150,
+              97,
+              8
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 46,
+          "input": {
+            "size": [
+              3,
+              3
+            ],
+            "margins": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "color": [
+              156,
+              122,
+              112
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 47,
+          "input": {
+            "size": [
+              3,
+              5
+            ],
+            "margins": [
+              3,
+              1,
+              4,
+              2
+            ],
+            "color": [
+              121,
+              36,
+              7
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 48,
+          "input": {
+            "size": [
+              3,
+              7
+            ],
+            "margins": [
+              4,
+              4,
+              0,
+              0
+            ],
+            "color": [
+              7,
+              54,
+              21
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              7,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              7,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 49,
+          "input": {
+            "size": [
+              3,
+              1
+            ],
+            "margins": [
+              3,
+              2,
+              3,
+              4
+            ],
+            "color": [
+              39,
+              97,
+              144
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 50,
+          "input": {
+            "size": [
+              4,
+              6
+            ],
+            "margins": [
+              3,
+              3,
+              4,
+              4
+            ],
+            "color": [
+              94,
+              178,
+              56
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 51,
+          "input": {
+            "size": [
+              6,
+              7
+            ],
+            "margins": [
+              4,
+              4,
+              4,
+              1
+            ],
+            "color": [
+              124,
+              106,
+              236
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              15
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              15
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 52,
+          "input": {
+            "size": [
+              6,
+              8
+            ],
+            "margins": [
+              3,
+              1,
+              2,
+              3
+            ],
+            "color": [
+              124,
+              164,
+              194
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 53,
+          "input": {
+            "size": [
+              4,
+              1
+            ],
+            "margins": [
+              3,
+              4,
+              4,
+              4
+            ],
+            "color": [
+              226,
+              68,
+              112
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              12,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              12,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 54,
+          "input": {
+            "size": [
+              5,
+              5
+            ],
+            "margins": [
+              0,
+              3,
+              3,
+              0
+            ],
+            "color": [
+              173,
+              202,
+              61
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 55,
+          "input": {
+            "size": [
+              6,
+              6
+            ],
+            "margins": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "color": [
+              111,
+              83,
+              163
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 56,
+          "input": {
+            "size": [
+              3,
+              7
+            ],
+            "margins": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "color": [
+              106,
+              0,
+              163
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              7,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              7,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 57,
+          "input": {
+            "size": [
+              6,
+              3
+            ],
+            "margins": [
+              2,
+              0,
+              3,
+              0
+            ],
+            "color": [
+              49,
+              164,
+              168
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 58,
+          "input": {
+            "size": [
+              4,
+              2
+            ],
+            "margins": [
+              2,
+              0,
+              1,
+              4
+            ],
+            "color": [
+              15,
+              25,
+              191
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 59,
+          "input": {
+            "size": [
+              3,
+              3
+            ],
+            "margins": [
+              4,
+              2,
+              2,
+              4
+            ],
+            "color": [
+              230,
+              23,
+              192
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 60,
+          "input": {
+            "size": [
+              6,
+              6
+            ],
+            "margins": [
+              0,
+              1,
+              2,
+              0
+            ],
+            "color": [
+              198,
+              168,
+              56
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              7,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              7,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 61,
+          "input": {
+            "size": [
+              1,
+              5
+            ],
+            "margins": [
+              0,
+              3,
+              0,
+              0
+            ],
+            "color": [
+              149,
+              128,
+              54
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              4,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              4,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 62,
+          "input": {
+            "size": [
+              7,
+              4
+            ],
+            "margins": [
+              3,
+              0,
+              0,
+              3
+            ],
+            "color": [
+              28,
+              201,
+              72
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 63,
+          "input": {
+            "size": [
+              1,
+              1
+            ],
+            "margins": [
+              0,
+              4,
+              2,
+              3
+            ],
+            "color": [
+              87,
+              13,
+              161
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              3
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              3
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 64,
+          "input": {
+            "size": [
+              3,
+              8
+            ],
+            "margins": [
+              4,
+              0,
+              4,
+              3
+            ],
+            "color": [
+              118,
+              57,
+              37
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              16
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              16
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 65,
+          "input": {
+            "size": [
+              3,
+              8
+            ],
+            "margins": [
+              3,
+              1,
+              0,
+              0
+            ],
+            "color": [
+              134,
+              121,
+              128
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              4,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              4,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 66,
+          "input": {
+            "size": [
+              5,
+              1
+            ],
+            "margins": [
+              3,
+              3,
+              2,
+              0
+            ],
+            "color": [
+              8,
+              69,
+              217
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 67,
+          "input": {
+            "size": [
+              1,
+              7
+            ],
+            "margins": [
+              2,
+              0,
+              1,
+              0
+            ],
+            "color": [
+              134,
+              147,
+              64
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              1,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              1,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 68,
+          "input": {
+            "size": [
+              3,
+              3
+            ],
+            "margins": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "color": [
+              19,
+              233,
+              95
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              3,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              3,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 69,
+          "input": {
+            "size": [
+              6,
+              3
+            ],
+            "margins": [
+              4,
+              2,
+              1,
+              2
+            ],
+            "color": [
+              225,
+              57,
+              115
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 70,
+          "input": {
+            "size": [
+              8,
+              6
+            ],
+            "margins": [
+              2,
+              1,
+              3,
+              0
+            ],
+            "color": [
+              100,
+              230,
+              24
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 71,
+          "input": {
+            "size": [
+              1,
+              5
+            ],
+            "margins": [
+              4,
+              0,
+              3,
+              3
+            ],
+            "color": [
+              107,
+              132,
+              220
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              4,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              4,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 72,
+          "input": {
+            "size": [
+              8,
+              1
+            ],
+            "margins": [
+              4,
+              0,
+              1,
+              3
+            ],
+            "color": [
+              208,
+              162,
+              86
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 73,
+          "input": {
+            "size": [
+              6,
+              8
+            ],
+            "margins": [
+              4,
+              4,
+              1,
+              1
+            ],
+            "color": [
+              99,
+              206,
+              9
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 74,
+          "input": {
+            "size": [
+              4,
+              6
+            ],
+            "margins": [
+              3,
+              0,
+              3,
+              2
+            ],
+            "color": [
+              156,
+              173,
+              82
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              12
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 75,
+          "input": {
+            "size": [
+              4,
+              8
+            ],
+            "margins": [
+              4,
+              1,
+              3,
+              1
+            ],
+            "color": [
+              218,
+              251,
+              235
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              15
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              15
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 76,
+          "input": {
+            "size": [
+              1,
+              1
+            ],
+            "margins": [
+              4,
+              0,
+              2,
+              0
+            ],
+            "color": [
+              150,
+              246,
+              94
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              1,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              1,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 77,
+          "input": {
+            "size": [
+              7,
+              2
+            ],
+            "margins": [
+              0,
+              3,
+              4,
+              0
+            ],
+            "color": [
+              251,
+              143,
+              222
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 78,
+          "input": {
+            "size": [
+              3,
+              6
+            ],
+            "margins": [
+              0,
+              3,
+              0,
+              1
+            ],
+            "color": [
+              131,
+              102,
+              79
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              7,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              7,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 79,
+          "input": {
+            "size": [
+              8,
+              1
+            ],
+            "margins": [
+              3,
+              2,
+              4,
+              4
+            ],
+            "color": [
+              223,
+              115,
+              193
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              14,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              14,
+              8
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 80,
+          "input": {
+            "size": [
+              6,
+              2
+            ],
+            "margins": [
+              2,
+              4,
+              1,
+              3
+            ],
+            "color": [
+              179,
+              144,
+              186
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              13,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              13,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 81,
+          "input": {
+            "size": [
+              3,
+              8
+            ],
+            "margins": [
+              3,
+              4,
+              3,
+              0
+            ],
+            "color": [
+              18,
+              232,
+              129
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              7,
+              14
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              7,
+              14
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 82,
+          "input": {
+            "size": [
+              6,
+              5
+            ],
+            "margins": [
+              0,
+              2,
+              0,
+              3
+            ],
+            "color": [
+              177,
+              175,
+              19
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              5
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 83,
+          "input": {
+            "size": [
+              3,
+              6
+            ],
+            "margins": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "color": [
+              190,
+              28,
+              55
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              4,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              4,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 84,
+          "input": {
+            "size": [
+              5,
+              7
+            ],
+            "margins": [
+              3,
+              4,
+              3,
+              4
+            ],
+            "color": [
+              144,
+              47,
+              155
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              13,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              13,
+              13
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 85,
+          "input": {
+            "size": [
+              5,
+              4
+            ],
+            "margins": [
+              2,
+              4,
+              4,
+              2
+            ],
+            "color": [
+              106,
+              170,
+              73
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              11,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              11,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 86,
+          "input": {
+            "size": [
+              2,
+              6
+            ],
+            "margins": [
+              1,
+              2,
+              4,
+              2
+            ],
+            "color": [
+              35,
+              176,
+              211
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 87,
+          "input": {
+            "size": [
+              4,
+              4
+            ],
+            "margins": [
+              4,
+              2,
+              2,
+              2
+            ],
+            "color": [
+              243,
+              28,
+              78
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 88,
+          "input": {
+            "size": [
+              3,
+              4
+            ],
+            "margins": [
+              2,
+              2,
+              0,
+              3
+            ],
+            "color": [
+              179,
+              96,
+              20
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              6
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 89,
+          "input": {
+            "size": [
+              7,
+              6
+            ],
+            "margins": [
+              0,
+              3,
+              4,
+              0
+            ],
+            "color": [
+              90,
+              203,
+              193
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              10,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              10,
+              10
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 90,
+          "input": {
+            "size": [
+              5,
+              1
+            ],
+            "margins": [
+              2,
+              4,
+              4,
+              3
+            ],
+            "color": [
+              5,
+              237,
+              54
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              12,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              12,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 91,
+          "input": {
+            "size": [
+              4,
+              8
+            ],
+            "margins": [
+              4,
+              0,
+              2,
+              2
+            ],
+            "color": [
+              157,
+              162,
+              137
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              6,
+              14
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              6,
+              14
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 92,
+          "input": {
+            "size": [
+              8,
+              7
+            ],
+            "margins": [
+              4,
+              3,
+              3,
+              3
+            ],
+            "color": [
+              125,
+              212,
+              170
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              14,
+              14
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              14,
+              14
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 93,
+          "input": {
+            "size": [
+              2,
+              5
+            ],
+            "margins": [
+              3,
+              4,
+              1,
+              2
+            ],
+            "color": [
+              76,
+              60,
+              74
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              9
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 94,
+          "input": {
+            "size": [
+              1,
+              2
+            ],
+            "margins": [
+              1,
+              3,
+              1,
+              4
+            ],
+            "color": [
+              59,
+              17,
+              2
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              4
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              4
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 95,
+          "input": {
+            "size": [
+              8,
+              6
+            ],
+            "margins": [
+              2,
+              1,
+              3,
+              3
+            ],
+            "color": [
+              14,
+              239,
+              175
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              12,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              12,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 96,
+          "input": {
+            "size": [
+              8,
+              3
+            ],
+            "margins": [
+              0,
+              1,
+              0,
+              3
+            ],
+            "color": [
+              55,
+              52,
+              146
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              12,
+              3
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              12,
+              3
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 97,
+          "input": {
+            "size": [
+              5,
+              1
+            ],
+            "margins": [
+              1,
+              0,
+              0,
+              4
+            ],
+            "color": [
+              213,
+              129,
+              129
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              2
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              2
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 98,
+          "input": {
+            "size": [
+              7,
+              3
+            ],
+            "margins": [
+              1,
+              1,
+              3,
+              1
+            ],
+            "color": [
+              49,
+              18,
+              110
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              9,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              9,
+              7
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        },
+        {
+          "index": 99,
+          "input": {
+            "size": [
+              1,
+              7
+            ],
+            "margins": [
+              3,
+              3,
+              1,
+              4
+            ],
+            "color": [
+              51,
+              26,
+              60
+            ],
+            "pixel_seed": 20261129
+          },
+          "expected": {
+            "mode": "RGB",
+            "size": [
+              8,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          },
+          "actual": {
+            "mode": "RGB",
+            "size": [
+              8,
+              11
+            ],
+            "embedded_source_pixels": true,
+            "input_unchanged": true,
+            "border_fill_matches": true
+          }
+        }
+      ]
+    },
+    {
+      "case": "smallest_input_zero_margins",
+      "source_anchor": "Wallpaper Changer/wallpaperchanger.py:4,11-16",
+      "input": {
+        "mode": "RGB",
+        "size": [
+          1,
+          1
+        ],
+        "pixel": [
+          10,
+          20,
+          30
+        ],
+        "margins": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "mode": "RGB",
+        "size": [
+          1,
+          1
+        ],
+        "pixel": [
+          10,
+          20,
+          30
+        ]
+      },
+      "actual": {
+        "mode": "RGB",
+        "size": [
+          1,
+          1
+        ],
+        "pixel": [
+          10,
+          20,
+          30
+        ]
+      }
+    }
+  ]
+}
