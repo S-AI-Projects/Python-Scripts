@@ -37,7 +37,10 @@ class HardwareDetector:
     def get_computer_specs(self) -> None:
         """
         Detects the computer specifications including RAM, available disk space, and CPU cores.
-        :return: None
+        For a sample with 8 GiB total RAM, 3 GiB used RAM, 2.5 GiB free disk,
+        4 logical cores and 12.5 percent CPU usage, this method writes five values
+        to hardware_profile, with memory and disk rounded to two decimal GiB.
+        It updates the existing dictionary and returns None.
         """
         memory = psutil.virtual_memory()
         ram_total = memory.total
@@ -61,7 +64,7 @@ class HardwareDetector:
             while True:
                 self.get_computer_specs()
                 self.get_gpu_specs()
-                os.system('cls' if os.name == 'nt' else 'clear')  # Clear the console for a clean display
+                os.system('cls' if os.name == 'nt' else 'clear')
                 print("Hardware Resource Monitor")
                 print("==========================")
                 for key, value in self.hardware_profile.items():
@@ -71,6 +74,6 @@ class HardwareDetector:
             print("\nMonitoring stopped.")
 
 
-# Run the continuous monitor
-hardware = HardwareDetector()
-hardware.monitor_resources(interval=0.5)
+if __name__ == "__main__":
+    hardware = HardwareDetector()
+    hardware.monitor_resources(interval=0.5)
