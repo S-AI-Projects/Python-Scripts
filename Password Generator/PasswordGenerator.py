@@ -5,6 +5,14 @@ characters = ['@', '#', '$', '%', '&', '?']
 
 
 def generate_password(pass_len):
+    """Return the password and the uppercase, lowercase, digit, and symbol counts.
+
+    Supported lengths are at least four: the implementation needs two letters,
+    one digit, and one symbol. For length 4 the category counts are exactly
+    (1 uppercase, 1 lowercase, 1 digit, 1 symbol). The password is assembled
+    in category order; callers may shuffle it separately.
+    """
+
     # Initialize counters
     total_nums = 0
     total_symbols = 0
