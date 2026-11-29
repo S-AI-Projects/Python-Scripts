@@ -1,0 +1,84 @@
+{
+  "task": "R35-T035",
+  "command": "python3 work/R35-T035/check.py",
+  "tool_versions": {
+    "python": "3.14.7",
+    "test_framework": "unittest (standard library; no root test config for these scripts)"
+  },
+  "test_count": 3,
+  "failure_count": 0,
+  "cases": [
+    {
+      "case": "ordinary_rows",
+      "source_anchor": "JSON to CSV 2/main.py:5-23",
+      "observable_dependencies": [
+        "local file read (json_path)",
+        "local file write (csv_path)"
+      ],
+      "input": [
+        {
+          "id": 1,
+          "label": "first"
+        },
+        {
+          "id": 2,
+          "label": "second"
+        }
+      ],
+      "expected": "id,label\r\n1,first\r\n2,second\r\n",
+      "actual": "id,label\r\n1,first\r\n2,second\r\n"
+    },
+    {
+      "case": "repeatability_and_input_isolation",
+      "source_anchor": "JSON to CSV 2/main.py:5-23",
+      "observable_dependencies": [
+        "local file read (json_path)",
+        "local file write (csv_path)"
+      ],
+      "input_sequence": [
+        [
+          {
+            "value": 1
+          }
+        ],
+        [
+          {
+            "value": 1
+          }
+        ],
+        [
+          {
+            "value": 2
+          }
+        ]
+      ],
+      "expected": {
+        "first": "value\r\n1\r\n",
+        "repeated": "value\r\n1\r\n",
+        "changed": "value\r\n2\r\n",
+        "first_after_change": "value\r\n1\r\n"
+      },
+      "actual": {
+        "first": "value\r\n1\r\n",
+        "repeated": "value\r\n1\r\n",
+        "changed": "value\r\n2\r\n",
+        "first_after_change": "value\r\n1\r\n"
+      }
+    },
+    {
+      "case": "smallest_valid_input",
+      "source_anchor": "JSON to CSV 2/main.py:5-23",
+      "observable_dependencies": [
+        "local file read (json_path)",
+        "local file write (csv_path)"
+      ],
+      "input": [
+        {
+          "name": "A"
+        }
+      ],
+      "expected": "name\r\nA\r\n",
+      "actual": "name\r\nA\r\n"
+    }
+  ]
+}
