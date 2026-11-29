@@ -15,7 +15,10 @@ result = unittest.TextTestRunner(verbosity=2).run(suite)
 evidence = {
     "task": "R35-T031",
     "command": "python3 work/R35-T031/check.py",
-    "python": platform.python_version(),
+    "tool_versions": {
+        "python": platform.python_version(),
+        "test_framework": "unittest (standard library)",
+    },
     "test_count": result.testsRun,
     "failure_count": len(result.failures) + len(result.errors),
     "cases": tests.EVIDENCE,
