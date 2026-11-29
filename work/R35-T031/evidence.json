@@ -1,0 +1,82 @@
+{
+  "task": "R35-T031",
+  "command": "python3 work/R35-T031/check.py",
+  "tool_versions": {
+    "python": "3.14.7",
+    "test_framework": "unittest (standard library)"
+  },
+  "test_count": 2,
+  "failure_count": 0,
+  "cases": [
+    {
+      "case": "ordinary_length_with_repeated_symbol",
+      "source_anchor": "Password Generator/PasswordGenerator.py:4,7,23,26,37,52-54",
+      "input": {
+        "pass_len": 8,
+        "randint_draws": [
+          4,
+          2,
+          2,
+          65,
+          66,
+          99,
+          100,
+          1,
+          2
+        ],
+        "symbol_draws": [
+          "#",
+          "#"
+        ]
+      },
+      "expected": [
+        "ABcd12##",
+        2,
+        2,
+        2,
+        2
+      ],
+      "actual": [
+        "ABcd12##",
+        2,
+        2,
+        2,
+        2
+      ],
+      "characters_unmutated": true
+    },
+    {
+      "case": "smallest_supported_length",
+      "source_anchor": "Password Generator/PasswordGenerator.py:4,7,23,26,37,43-54",
+      "input": {
+        "pass_len": 4,
+        "randint_draws": [
+          2,
+          1,
+          1,
+          65,
+          97,
+          0
+        ],
+        "symbol_draws": [
+          "@"
+        ]
+      },
+      "expected": [
+        "Aa0@",
+        1,
+        1,
+        1,
+        1
+      ],
+      "actual": [
+        "Aa0@",
+        1,
+        1,
+        1,
+        1
+      ],
+      "characters_unmutated": true
+    }
+  ]
+}
