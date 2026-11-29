@@ -1,0 +1,93 @@
+{
+  "task": "R35-T032",
+  "command": "python3 work/R35-T032/check.py",
+  "tool_versions": {
+    "python": "3.14.7",
+    "test_framework": "unittest (standard library)",
+    "Pillow": "13.0.0"
+  },
+  "test_count": 3,
+  "failure_count": 0,
+  "cases": [
+    {
+      "case": "ordinary_rgba_input",
+      "source_anchor": "PNG To JPG/main.py:12-16",
+      "input": {
+        "name": "ordinary.png",
+        "mode": "RGBA",
+        "size": [
+          2,
+          1
+        ]
+      },
+      "expected": {
+        "output_name": "ordinary.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          2,
+          1
+        ]
+      },
+      "actual": {
+        "output_name": "ordinary.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "case": "smallest_supported_one_by_one_png",
+      "source_anchor": "PNG To JPG/main.py:12-16",
+      "input": {
+        "name": "small.png",
+        "mode": "RGB",
+        "size": [
+          1,
+          1
+        ],
+        "pixel": [
+          20,
+          40,
+          60
+        ]
+      },
+      "expected": {
+        "output_name": "small.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1,
+          1
+        ]
+      },
+      "actual": {
+        "output_name": "small.jpg",
+        "format": "JPEG",
+        "mode": "RGB",
+        "size": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "case": "zero_matching_files",
+      "source_anchor": "PNG To JPG/main.py:21,24",
+      "input": {
+        "glob_matches": []
+      },
+      "expected": {
+        "stdout": "[]\n",
+        "converted": []
+      },
+      "actual": {
+        "stdout": "[]\n",
+        "converted": []
+      }
+    }
+  ]
+}
